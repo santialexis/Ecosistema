@@ -9,6 +9,7 @@ public class Main {
         boolean hayPlantas = true;
 
         while(!eco.getSeres().isEmpty() && hayAnimales){
+            eco.avanzarDia();
             if(eco.getAnimales().isEmpty()){
                 hayAnimales = false;
                 System.out.println("\nEL ECOSISTEMA SE HA QUEDADO SIN ANIMALES!!!");
@@ -17,7 +18,6 @@ public class Main {
                 hayPlantas = false;
                 System.out.println("\nEL ECOSISTEMA SE HA QUEDADO SIN PLANTAS!!!");
             }
-            eco.avanzarDia();
         }
     }
 }

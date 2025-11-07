@@ -36,7 +36,7 @@ public class Animal extends SerVivo{
         }
 
         //calcular si puede reproducirse
-        double chance = 0;
+        double chance;
         if(esDepredador){
             chance = 5 + (energia / 3.0);
         } else {
@@ -51,7 +51,7 @@ public class Animal extends SerVivo{
         if(energia <= 0 || hambre >= 100){
             vivo = false;
             String name = this.nombreOEspecie();
-            System.out.println("\n" + name + " ha muerto (" + this.edad + ").");
+            System.out.println("\n" + name + " ha muerto (" + this.edad + " años).");
         }
 
         //comer para depredadores

@@ -1,6 +1,5 @@
 package ecosistema;
 
-import java.util.Random;
 import java.util.Scanner;
 
 public class Planta extends SerVivo{
@@ -32,6 +31,12 @@ public class Planta extends SerVivo{
             energia -= 10;
         } else {
             energia += 5;
+        }
+
+        if(energia <= 0){
+            vivo = false;
+            String name = this.nombreOTipo();
+            System.out.println("\n" + name + " ha muerto (" + this.edad + " años).");
         }
 
         //reproducirse
