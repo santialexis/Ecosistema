@@ -4,19 +4,21 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 public class Ecosistema {
+    private int diaActual;
     private int temperatura;
     private int luzSolar;
     private int humedad;
     private List<SerVivo> seres;
-    private int diaActual;
-    private Scanner scanner = new Scanner(System.in);
-    private List<SerVivo> pendientesAgregar = new ArrayList<>();
+    private List<SerVivo> pendientesAgregar;
+    private Scanner scanner;
 
     /*============================================================================================*/
     //CONSTRUCTOR
     public Ecosistema(){
-        this.seres = new ArrayList<>();
         this.diaActual = 0;
+        this.seres = new ArrayList<>();
+        this.pendientesAgregar = new ArrayList<>();
+        this.scanner = new Scanner(System.in);
     }
     /*============================================================================================*/
     //METODOS DE ECOSISTEMA
@@ -39,7 +41,7 @@ public class Ecosistema {
         humedad = rand.nextInt(1,100);
         temperatura = rand.nextInt(0,42);
 
-        System.out.println("\n=============== DIA " + diaActual + " ===============");
+        System.out.println("\n\n=============== DIA " + diaActual + " ===============");
         System.out.println("| Temperatura: " + temperatura + "ºC");
         System.out.println("| Humedad: " + humedad + "%");
         System.out.println("| Luz solar: " + luzSolar + "%");
@@ -55,10 +57,13 @@ public class Ecosistema {
             pendientesAgregar.clear();
         }
         seres.removeIf(s -> !s.estaVivo());
-        System.out.println("\n| Animales del ecosistema: " + getAnimales().size());
+        System.out.println("\n-------------------------------------");
+        System.out.println("| Animales del ecosistema: " + getAnimales().size());
+        System.out.println("  (Carnivoros: " + getCarnivoros().size() + " \\ Herbivoros: " + getHerbivoros().size() + ")");
         System.out.println("| Plantas del ecosistema: " + getPlantas().size());
         System.out.println("| Habitantes del ecosistema: " + seres.size());
-        System.out.print("-> Presione ENTER para continuar... <-");
+        System.out.println("======================================");
+        System.out.print("\n-> Presione ENTER para continuar... <-");
         scanner.nextLine();
     }
 
@@ -99,16 +104,28 @@ public class Ecosistema {
                 .collect(Collectors.toList());
     }
 
+    public List<Animal> getCarnivoros(){
+        return getAnimales().stream()
+                .filter(ani -> ani.getEspecie().esDepredador())
+                .toList();
+    }
+
+    public List<Animal> getHerbivoros(){
+        return getAnimales().stream()
+                .filter(ani -> !ani.getEspecie().esDepredador())
+                .toList();
+    }
+
     public int getDiaActual() { return diaActual; }
 
     /*============================================================================================*/
     //CARGAR ECOSISTEMA
     public void cargarEco(){
-        //animales (3 de cada uno)
+        //animales (3 de cada carnivoro y 4 de cada herbivoro)
         agregarAnimal(Especie.Lobo,"Lobovich");
         agregarAnimal(Especie.Lobo,null);
-        agregarAnimal(Especie.Lobo,null);
         agregarAnimal(Especie.Conejo,"Bogsbony");
+        agregarAnimal(Especie.Conejo,null);
         agregarAnimal(Especie.Conejo,null);
         agregarAnimal(Especie.Conejo,null);
         agregarAnimal(Especie.Caballo,"Juan");
@@ -117,18 +134,20 @@ public class Ecosistema {
         agregarAnimal(Especie.Ciervo,"Bambi");
         agregarAnimal(Especie.Ciervo,null);
         agregarAnimal(Especie.Ciervo,null);
+        agregarAnimal(Especie.Ciervo,null);
         agregarAnimal(Especie.Oso,"Winipu");
-        agregarAnimal(Especie.Oso,null);
         agregarAnimal(Especie.Oso,null);
         agregarAnimal(Especie.Perro,"Macondo");
         agregarAnimal(Especie.Perro,null);
-        agregarAnimal(Especie.Perro,null);
-        //plantas (2 de cada una)
+        //plantas (4 de cada una)
         agregarPlanta(TipoPlanta.Flor,"Floresta");
         agregarPlanta(TipoPlanta.Flor,null);
-        agregarPlanta(TipoPlanta.Cactus,"Cacatai");
+        agregarPlanta(TipoPlanta.Flor,null);
+        agregarPlanta(TipoPlanta.Cactus,"Cocktus");
+        agregarPlanta(TipoPlanta.Cactus,null);
         agregarPlanta(TipoPlanta.Cactus,null);
         agregarPlanta(TipoPlanta.Fruta,"Manzana");
+        agregarPlanta(TipoPlanta.Fruta,null);
         agregarPlanta(TipoPlanta.Fruta,null);
 
         seres.addAll(pendientesAgregar);

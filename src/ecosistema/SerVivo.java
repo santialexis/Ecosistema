@@ -21,7 +21,7 @@ public abstract class SerVivo {
     public int energiaInicial(){
         int energia = 0;
         if(this instanceof Animal){
-            energia = 80;
+            energia = 90;
         } else if(this instanceof Planta){
             energia = 60;
         }
@@ -61,7 +61,7 @@ public abstract class SerVivo {
         String resp = scan.nextLine();
 
         while(!resp.equalsIgnoreCase("s") && !resp.equalsIgnoreCase("n")){
-            System.out.println("Digite una respuesta valida! -> ");
+            System.out.print("Digite una respuesta valida! -> ");
             resp = scan.nextLine();
         }
         return resp.toLowerCase();

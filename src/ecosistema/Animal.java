@@ -8,26 +8,30 @@ public class Animal extends SerVivo{
     private final boolean esMacho;
     private final Especie especie;
     private final boolean esDepredador;
+    private Random randomizer = new Random();
 
     /*============================================================================================*/
     //CONSTRUCTOR
     public Animal(Especie especie, String nombre){
         super(nombre);
-        this.hambre = 0;
+        this.hambre = hambreInicial();
         this.esMacho = seraMacho();
         this.especie = especie;
         this.esDepredador = especie.esDepredador();
     }
 
+    private int hambreInicial(){
+        return randomizer.nextInt(0,15);
+    }
+
     private boolean seraMacho(){
-        Random rand = new Random();
-        return rand.nextBoolean();
+        return randomizer.nextBoolean();
     }
     /*============================================================================================*/
     //METODOS DE ANIMAL
     @Override
     public void vivirUnDia(Ecosistema eco){
-        energia -= 10;
+        energia -= 5;
         hambre += 10;
 
         //calcular cumpleaños
@@ -38,9 +42,9 @@ public class Animal extends SerVivo{
         //calcular si puede reproducirse
         double chance;
         if(esDepredador){
-            chance = 5 + (energia / 3.0);
+            chance = 5 + (energia / 4.0);
         } else {
-            chance = 10 + (energia / 2.0);
+            chance = 15 + (energia /2.5);
         }
 
         if(energia > 70 && seReproduce(chance)){
@@ -51,16 +55,20 @@ public class Animal extends SerVivo{
         if(energia <= 0 || hambre >= 100){
             vivo = false;
             String name = this.nombreOEspecie();
-            System.out.println("\n" + name + " ha muerto (" + this.edad + " años).");
+            if(energia <= 0){
+                System.out.println("\n" + name + " ha muerto por cansancio (" + this.edad + " año/s).");
+            } else {
+                System.out.println("\n" + name + " ha muerto de hambre (" + this.edad + " año/s).");
+            }
         }
 
         //comer para depredadores
-        if(esDepredador && hambre >= 60) {
+        if(esDepredador && hambre >= 65) {
             cazar(eco);
         }
 
         //comer para herbivoros
-        if(!esDepredador && hambre >= 50){
+        if(!esDepredador && hambre >= 65){
             comerPlanta(eco);
         }
     }
@@ -73,8 +81,8 @@ public class Animal extends SerVivo{
                 System.out.println("\n" + nombreThis + " ha cazado a " + nombreAni + ".");
 
                 ani.vivo = false;
-                this.energia += 50;
-                this.hambre -= 60;
+                this.energia += 60;
+                this.hambre -= 50;
                 break;
             }
         }
@@ -88,8 +96,8 @@ public class Animal extends SerVivo{
                 System.out.println("\n" + nombreThis + " ha comido a " + nombrePlant + ".");
 
                 plant.vivo = false;
-                this.energia += 30;
-                this.hambre = 0;
+                this.energia += 50;
+                this.hambre -= 55;
                 break;
             }
         }
@@ -98,7 +106,7 @@ public class Animal extends SerVivo{
     public void reproducirse(Ecosistema eco){
         for(Animal ani : eco.getAnimales()){
             if(ani.estaVivo() && (ani.especie.equals(this.especie)) && (this.esMacho != ani.esMacho) && ani.energia >= 70){
-                System.out.println("\nHa nacido una cria de " + this.getEspecie() + "!!!");
+                System.out.println("\nHa nacido una cria de " + this.getEspecie() + "!");
                 System.out.print("Te gustaria ponerle un nombre? (s/n) -> ");
 
                 String resp = pedirResp();
@@ -111,8 +119,8 @@ public class Animal extends SerVivo{
                 }
 
                 eco.agregarAnimal(this.especie,nombreCria);
-                this.energia -= 20;
-                ani.energia -= 20;
+                this.energia -= 40;
+                ani.energia -= 40;
             }
         }
     }

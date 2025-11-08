@@ -33,14 +33,15 @@ public class Planta extends SerVivo{
             energia += 5;
         }
 
+        //chequear energia
         if(energia <= 0){
             vivo = false;
             String name = this.nombreOTipo();
-            System.out.println("\n" + name + " ha muerto (" + this.edad + " años).");
+            System.out.println("\n" + name + " ha muerto (" + this.edad + " año/s).");
         }
 
         //reproducirse
-        if(energia >= 70 && crecimiento >= 3 && seReproduce(20 + (energia / 1.5))){
+        if(energia >= 50 && crecimiento >= 2 && seReproduce(5 + (energia / 1.5))){
             reproducirse(eco);
         }
 
@@ -65,7 +66,7 @@ public class Planta extends SerVivo{
         }
 
         eco.agregarPlanta(this.tipoPlanta,nombreBrote);
-        energia -= 35;
+        energia -= 45;
         crecimiento -= 2;
     }
     /*============================================================================================*/
